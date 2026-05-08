@@ -178,6 +178,7 @@ const uploadFile = async (filePath, fileType) => {
     const upload = new Upload(file, {
       headers: { Authorization: `Bearer ${ACCESS_TOKEN}` },
       endpoint: `${HOST}/uploads`,
+      chunkSize: 5 * 1024 * 1024, // 5 MB
       metadata: {
         fileName: path.basename(filePath),
         fileType,
